@@ -1,58 +1,152 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Authentication Service
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A stateless JWT authentication API with rotating refresh tokens, magic link password reset, and rate limiting.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **JWT Access Tokens** - 15 min TTL, HS256, UUID in `sub` claim, stored in httpOnly `access_token` cookie
+- **Rotating Refresh Tokens** - 64-char opaque strings, 1hr TTL, stored in `refresh_tokens` table + httpOnly `refresh_token` cookie, rotated on each use
+- **Magic Link Password Reset** - Token emailed via Mailtrap, 30 min expiry, format: `http://localhost:3000/reset-password?token={token}&email={email}`
+- **Rate Limiting** - Auth endpoints: 10 req/min/IP, Password reset: 3 req/hour/IP
+- **Queue Emails** - `SendEmailJob` processes emails asynchronously
+- **Scheduled Cleanup** - Expired refresh tokens cleaned every 15 minutes via `CleanExpiredRefreshTokens`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## API Endpoints
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| POST | `/api/register` | Register new user | No |
+| POST | `/api/login` | Login user | No |
+| POST | `/api/refresh` | Refresh access token | Refresh token cookie |
+| POST | `/api/logout` | Logout user | JWT |
+| GET | `/api/me` | Get authenticated user | JWT |
+| PUT | `/api/profile` | Update profile | JWT |
+| POST | `/api/forgot-password` | Send magic link | No |
+| GET | `/api/reset-password/verify` | Verify reset token | No |
+| POST | `/api/reset-password` | Reset password | No |
 
-## Learning Laravel
+## Request/Response Examples
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### Register
 ```bash
-composer require laravel/boost --dev
+curl -X POST http://localhost:8000/api/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"John Doe","email":"john@example.com","password":"password123","password_confirmation":"password123"}'
+```
+Returns: 201 with user data, sets `access_token` and `refresh_token` cookies
 
-php artisan boost:install
+### Login
+```bash
+curl -X POST http://localhost:8000/api/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"john@example.com","password":"password123"}'
+```
+Returns: 200 with user data, sets `access_token` and `refresh_token` cookies
+
+### Refresh Token
+```bash
+curl -X POST http://localhost:8000/api/refresh \
+  -b "refresh_token=your_refresh_token_here"
+```
+Returns: 200 with new tokens (old refresh token invalidated)
+
+### Get Profile
+```bash
+curl -X GET http://localhost:8000/api/me \
+  -b "access_token=your_access_token_here"
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Update Profile
+```bash
+curl -X PUT http://localhost:8000/api/profile \
+  -H "Content-Type: application/json" \
+  -b "access_token=your_access_token_here" \
+  -d '{"name":"New Name","address":"123 Street","phone_number":"+1234567890"}'
+```
 
-## Contributing
+### Forgot Password
+```bash
+curl -X POST http://localhost:8000/api/forgot-password \
+  -H "Content-Type: application/json" \
+  -d '{"email":"john@example.com"}'
+```
+Returns: 200, sends magic link email
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Verify Reset Token
+```bash
+curl -X GET "http://localhost:8000/api/reset-password/verify?token=abc123&email=john@example.com"
+```
 
-## Code of Conduct
+### Reset Password
+```bash
+curl -X POST http://localhost:8000/api/reset-password \
+  -H "Content-Type: application/json" \
+  -d '{"token":"abc123","email":"john@example.com","password":"newpassword123","password_confirmation":"newpassword123"}'
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Logout
+```bash
+curl -X POST http://localhost:8000/api/logout \
+  -b "access_token=your_access_token_here; refresh_token=your_refresh_token_here"
+```
 
-## Security Vulnerabilities
+## Environment Variables
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```env
+APP_KEY=base64:...
+APP_URL=http://localhost:8000
+FRONTEND_URL=http://localhost:3000
 
-## License
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel-services
+DB_USERNAME=root
+DB_PASSWORD=
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=hello@example.com
+MAIL_FROM_NAME="Laravel App"
+
+QUEUE_CONNECTION=database
+```
+
+## Installation
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan queue:work
+php artisan schedule:work
+```
+
+## Testing
+
+```bash
+php artisan test
+```
+
+## Database Migrations
+
+- `users` - uuid, name, email, password, address, phone_number
+- `refresh_tokens` - user_id, token, expires_at
+- `password_reset_tokens` - email, token, created_at
+
+## Scheduled Commands
+
+- `CleanExpiredRefreshTokens` - runs every 15 minutes to remove expired refresh tokens
+
+## Security
+
+- All tokens stored in httpOnly, secure, SameSite=Lax cookies
+- JWT secret from `APP_KEY`
+- Passwords hashed with bcrypt
+- Rate limiting on auth endpoints
+- Refresh token rotation prevents replay attacks
