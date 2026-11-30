@@ -21,7 +21,7 @@ class RateLimitServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('password-reset', function (Request $request) {
-            return Limit::perHour(3)->by($request->ip());
+            return Limit::perMinute(5)->by($request->ip());
         });
     }
 }

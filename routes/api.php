@@ -11,14 +11,17 @@ Route::middleware('throttle:auth')->group(function () {
 
 Route::middleware('throttle:password-reset')->group(function () {
     Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
-    Route::get('/reset-password/verify', [AuthController::class, 'verifyResetToken']);
+    Route::post('/forgot-password/create', [AuthController::class, 'createResetPasswordMail']);
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 });
+
+Route::get('/reset-password/verify', [AuthController::class, 'verifyResetToken']);
 
 Route::middleware('jwt.auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::put('/profile', [AuthController::class, 'updateProfile']);
+    Route::get('/stats', [AuthController::class, 'stats']);
 });
 
 Route::get('/hello', function () {

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Laravel Services - Welcome</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+        }
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#148f77" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e6b57" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="Laravel Services - Welcome" />
+    <meta name="author" content="Laravel Services" />
+    <meta name="description" content="A modern, scalable backend platform built with Laravel. Manage your services, APIs, and applications with ease." />
+    <meta name="keywords" content="laravel, api, backend, services, adminlte, dashboard" />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="template/css/adminlte.min.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.1/index.css"
+      integrity="sha256-VzMk9RVNVApO0cXfOO7il3dD8OPyu0aDyyLDd8EEGk8="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="template/css/adminlte.min.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+  </head>
+  <!--end::Head-->
+
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand bg-body">
+        <div class="container-fluid">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                <i class="bi bi-list"></i>
+              </a>
+            </li>
+          </ul>
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="login.html">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="register.html">
+                <i class="bi bi-person-plus me-1"></i> Register
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <!--end::Header-->
+
+      <!--begin::Main content-->
+      <main class="app-main">
+        <div class="container-fluid py-5">
+          <!-- Hero Section -->
+          <section class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+              <h1 class="display-3 fw-bold mb-4" style="color: #148f77;">
+                <i class="bi bi-cube me-2"></i>Laravel Services
+              </h1>
+              <p class="lead text-muted mb-4">A modern, scalable backend platform built with Laravel. Manage your services, APIs, and applications with ease.</p>
+              <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="register.html" class="btn btn-success btn-lg px-4">
+                  <i class="bi bi-rocket-takeoff me-2"></i>Get Started Free
+                </a>
+                <a href="login.html" class="btn btn-outline-success btn-lg px-4">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Features Section -->
+          <section class="row g-4 mb-5">
+            <div class="col-12 text-center mb-4">
+              <h2 class="fw-bold" style="color: #2c3e50;">Why Choose Laravel Services?</h2>
+              <p class="text-muted">Built for developers who demand performance, security, and scalability</p>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-lightning-charge fs-1"></i>
+                  </div>
+                  <h4 class="card-title fw-bold">Lightning Fast</h4>
+                  <p class="card-text text-muted">Optimized performance with caching, queue workers, and efficient database queries for sub-millisecond response times.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-shield-check fs-1"></i>
+                  </div>
+                  <h4 class="card-title fw-bold">Enterprise Security</h4>
+                  <p class="card-text text-muted">Built-in authentication, authorization, encryption, and CSRF protection following industry best practices.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-code-slash fs-1"></i>
+                  </div>
+                  <h4 class="card-title fw-bold">API First</h4>
+                  <p class="card-text text-muted">RESTful APIs with Sanctum authentication, rate limiting, and comprehensive API documentation out of the box.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-database fs-1"></i>
+                  </div>
+                  <h4 class="card-title fw-bold">Eloquent ORM</h4>
+                  <p class="card-text text-muted">Expressive database interactions with relationships, migrations, and seeders for seamless data management.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-diagram-3 fs-1"></i>
+                  </div>
+                  <h4 class="card-title fw-bold">Queue Workers</h4>
+                  <p class="card-text text-muted">Background job processing with Redis, database, or sync drivers for handling heavy tasks asynchronously.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-graph-up fs-1"></i>
+                  </div>
+                  <h4 class="card-title fw-bold">Real-time Monitoring</h4>
+                  <p class="card-text text-muted">Built-in logging, telescoping, and health checks to monitor your application performance in real-time.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Stats Section -->
+          <section class="row text-center mb-5" style="background: #2c3e50; border-radius: 1rem;">
+            <div class="col-md-3 py-4">
+              <div class="display-4 fw-bold text-success">10K+</div>
+              <div class="text-white-50">Active Projects</div>
+            </div>
+            <div class="col-md-3 py-4">
+              <div class="display-4 fw-bold text-success">99.9%</div>
+              <div class="text-white-50">Uptime Guarantee</div>
+            </div>
+            <div class="col-md-3 py-4">
+              <div class="display-4 fw-bold text-success">500+</div>
+              <div class="text-white-50">API Endpoints</div>
+            </div>
+            <div class="col-md-3 py-4">
+              <div class="display-4 fw-bold text-success">24/7</div>
+              <div class="text-white-50">Support Available</div>
+            </div>
+          </section>
+
+          <!-- CTA Section -->
+          <section class="row justify-content-center">
+            <div class="col-lg-6 text-center">
+              <h2 class="fw-bold mb-3" style="color: #2c3e50;">Ready to Build?</h2>
+              <p class="text-muted mb-4">Join thousands of developers building amazing applications with Laravel Services</p>
+              <a href="register.html" class="btn btn-success btn-lg px-5">
+                <i class="bi bi-rocket-takeoff me-2"></i>Create Your Account
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+      <!--end::Main content-->
+
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <div class="container-fluid">
+          <div class="float-end d-none d-sm-inline">Laravel Services</div>
+          <strong>Copyright &copy; 2026 <a href="#" class="text-decoration-none">Laravel Services</a>.</strong> All rights reserved.
+        </div>
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
+    <script src="template/js/adminlte.min.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+  </body>
+  <!--end::Body-->
+</html>

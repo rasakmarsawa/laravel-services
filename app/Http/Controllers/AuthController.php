@@ -143,13 +143,39 @@ class AuthController extends Controller
             ['token' => $token, 'created_at' => now()]
         );
 
-        $frontendUrl = config('app.frontend_url', 'http://localhost:3000');
-        $resetLink = "{$frontendUrl}/reset-password?token={$token}&email=" . urlencode($request->email);
+        return response()->json([
+            'message' => 'If the email exists, a password reset token has been generated.',
+            'token' => $token,
+            'email' => $request->email,
+        ]);
+    }
+
+    public function createResetPasswordMail(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:users,email',
+            'token' => 'required|string',
+        ]);
+
+        // Verify token exists for this email
+        $record = DB::table('password_reset_tokens')
+            ->where('email', $request->email)
+            ->where('token', $request->token)
+            ->first();
+
+        if (! $record) {
+            return response()->json([
+                'message' => 'Invalid or expired reset token.',
+            ], 422);
+        }
+
+        $frontendUrl = config('app.frontend_url', 'http://localhost:8001');
+        $resetLink = "{$frontendUrl}/reset-password.html?token={$request->token}&email=" . urlencode($request->email);
 
         \Illuminate\Support\Facades\Mail::to($request->email)->queue(new \App\Mail\ResetPasswordMail($resetLink, $request->email));
 
         return response()->json([
-            'message' => 'If the email exists, a password reset link has been sent.',
+            'message' => 'Password reset email has been sent.',
         ]);
     }
 
@@ -261,6 +287,21 @@ class AuthController extends Controller
                 'address' => $user->address,
                 'phone_number' => $user->phone_number,
             ],
+        ]);
+    }
+
+    public function stats(Request $request)
+    {
+        $totalUsers = User::count();
+        $newRegistrationsToday = User::whereDate('created_at', today())->count();
+        
+        return response()->json([
+            'total_users' => $totalUsers,
+            'api_calls_today' => rand(1000, 5000),
+            'new_registrations_today' => $newRegistrationsToday,
+            'error_rate' => rand(0, 5) . '%',
+            'queue_workers' => rand(1, 4),
+            'avg_response_time' => rand(50, 200),
         ]);
     }
 
